@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gemini Study Guardian</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <section>
+        <h1>Gemini Study Guardian</h1>
+        <p id="statusText">Loading status…</p>
+      </section>
+
+      <section>
+        <h2>Gemini API Key</h2>
+        <form id="apiKeyForm">
+          <input type="password" id="apiKeyInput" placeholder="sk-..." required />
+          <button type="submit">Save Key</button>
+        </form>
+        <small>Get a key from Google AI Studio (models: Gemini 2.5 Flash Pro).</small>
+      </section>
+
+      <section>
+        <h2>Enforcement</h2>
+        <label class="switch">
+          <input type="checkbox" id="enforceToggle" />
+          <span>Require educational videos</span>
+        </label>
+        <form id="lockForm">
+          <label for="lockMinutes">Lock-in duration (minutes)</label>
+          <div class="lock-row">
+            <input type="number" id="lockMinutes" min="1" value="30" />
+            <button type="submit">Lock</button>
+          </div>
+        </form>
+        <p id="lockStatus">Lock inactive.</p>
+      </section>
+
+      <section>
+        <h2>Debug</h2>
+        <button id="refreshStatus">Refresh status</button>
+      </section>
+    </main>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
